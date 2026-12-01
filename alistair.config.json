@@ -1,0 +1,25 @@
+{
+  "commands": {
+    "test": "node --test --test-reporter tap \"test/*.test.js\"",
+    "acceptanceTest": "node --test --test-reporter tap \"tests/acceptance/*.test.js\"",
+    "lint": "node -e \"process.exit(0)\"",
+    "dev": "node server.js"
+  },
+  "devServer": {
+    "port": 3210,
+    "healthPath": "/health"
+  },
+  "integrationBranch": "develop",
+  "paths": {
+    "acceptanceTests": "tests/acceptance",
+    "appSource": "src"
+  },
+  "backlog": {
+    "provider": "file",
+    "writeBack": true,
+    "assignment": false
+  },
+  "versionFiles": [
+    "package.json"
+  ]
+}

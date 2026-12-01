@@ -1,0 +1,11 @@
+{
+  "name": "sample-project",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-reporter tap \"test/*.test.js\"",
+    "test:acceptance": "node --test --test-reporter tap \"tests/acceptance/*.test.js\"",
+    "dev": "node server.js"
+  }
+}

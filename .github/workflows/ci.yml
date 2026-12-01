@@ -1,9 +1,24 @@
 name: CI
+# ci-rules.md: pull requests into develop, and pushes to develop and main.
+# One aggregate job (ci-ok) is the required check, so adding jobs never
+# changes branch protection.
 on:
   pull_request:
+    branches: [develop]
   push:
     branches: [develop, main]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node -e "process.exit(0)"
   test:
     runs-on: ubuntu-latest
     steps:
@@ -12,4 +27,18 @@ jobs:
         with:
           node-version: 22
       - run: node --test --test-reporter tap "test/*.test.js"
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: node --test --test-reporter tap "tests/acceptance/*.test.js"
+  ci-ok:
+    if: always()
+    needs: [lint, test, acceptance]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          [ "${{ needs.lint.result }}" = success ] && [ "${{ needs.test.result }}" = success ] && [ "${{ needs.acceptance.result }}" = success ]

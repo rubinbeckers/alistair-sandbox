@@ -1,3 +1,4 @@
+// mean.js: the arithmetic mean of a list of numbers.
 // Tiny implementation exercised by the fixture's two tagged scenarios.
 
 export function computeMean(numbers) {

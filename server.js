@@ -1,3 +1,4 @@
+// server.js: the dev server the review runs against.
 // Minimal dev server for the story-review launcher to health-check.
 import http from "node:http";
 

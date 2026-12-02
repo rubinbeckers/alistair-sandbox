@@ -2,7 +2,7 @@
 // The real external interface for this non-UI fixture: a CLI wrapper
 // around src/mean.js. Acceptance tests spawn THIS as a subprocess — they never
 // import src/mean.js directly (see tests/acceptance/mean.test.js and
-// paths.appSource in alistair.config.json).
+// paths.appSource in orion.config.json).
 import { computeMean } from "../src/mean.js";
 
 // `--round` prints the mean to two decimals (scenario mean.round).

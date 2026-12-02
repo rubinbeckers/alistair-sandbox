@@ -23,7 +23,7 @@ different tooling: a non-UI project can reuse its unit-test runner.
 ## Consequences
 
 `paths.acceptanceTests` = `tests/acceptance`, `paths.appSource` = `src` in
-`alistair.config.json`. `scripts/check-acceptance-isolation.mjs` verifies
+`basil.config.json`. `scripts/check-acceptance-isolation.mjs` verifies
 `tests/acceptance/mean.test.js` imports nothing under `src/`. The `[scn:...]`
 markers move from `test/mean.test.js` (ADR-0001) to here.
 
